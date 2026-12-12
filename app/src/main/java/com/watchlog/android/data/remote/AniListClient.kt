@@ -17,8 +17,8 @@ class AniListClient(private val http: OkHttpClient = OkHttpClient()) {
 
     suspend fun fetchUserCollection(username: String): JSONObject = withContext(Dispatchers.IO) {
         val query = """
-            query ($userName: String) {
-              MediaListCollection(userName: $userName, type: ANIME) {
+            query (${'$'}userName: String) {
+              MediaListCollection(userName: ${'$'}userName, type: ANIME) {
                 user {
                   mediaListOptions { scoreFormat }
                   avatar { large }
